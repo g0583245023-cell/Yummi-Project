@@ -26,7 +26,7 @@ const restaurantSchema = new mongoose.Schema({
     ratings: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Rating' }],
     reviews: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Review' }],
     role: { type: String, default: 'restaurant' },
-    status: { type: String, default: 'pending' },
+    status: { type: String, default: 'Accepted' },
     user: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
 }, { timestamps: true });
 

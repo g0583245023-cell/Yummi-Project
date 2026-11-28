@@ -77,6 +77,7 @@ exports.createRestaurant = async (req, res) => {
           email,
           phone,
           password: hashedPassword,
+          status: 'Accepted',
           deliveryRadius,
           businessHours,
           restaurantDescription,
@@ -126,6 +127,7 @@ exports.createRestaurant = async (req, res) => {
 
       res.status(201).json({
           msg: 'Restaurant created successfully!',
+          status: restaurant.status,
           restaurantId: restaurant._id
       });
   } catch (error) {

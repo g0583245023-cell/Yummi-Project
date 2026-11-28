@@ -9,12 +9,23 @@ const Order = require('../models/Order');
 
 exports.signup = async (req, res) => {
     try {
-        const { username, email, password } = req.body;
+        const { username: rawUsername, email: rawEmail, password } = req.body;
+        const username = typeof rawUsername === 'string' ? rawUsername.trim() : '';
+        const email = typeof rawEmail === 'string' ? rawEmail.trim().toLowerCase() : '';
         const role = 'user'; // Assign user role
 
+        if (!username || !email || !password) {
+            return res.status(400).json({ error: 'Username, email, and password are required' });
+        }
+
         // Validate username uniqueness
-        const existingUser = await User.findOne({ username });
+        const existingUser = await User.findOne({
+            $or: [{ username }, { email }]
+        });
         if (existingUser) {
+            if (existingUser.email.toLowerCase() === email) {
+                return res.status(400).json({ error: 'Email already exists' });
+            }
             return res.status(400).json({ error: 'Username already exists' });
         }
 
@@ -46,6 +57,10 @@ exports.signup = async (req, res) => {
 
         res.status(201).json({ message: 'User registered successfully' });
     } catch (error) {
+        if (error && error.code === 11000) {
+            const field = error.keyPattern?.email ? 'Email' : 'Username';
+            return res.status(400).json({ error: `${field} already exists` });
+        }
         console.error(error); // Log the error for debugging
         res.status(500).json({ error: 'Error registering user' });
     }

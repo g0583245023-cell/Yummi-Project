@@ -99,8 +99,12 @@ const RegisterForm = () => {
         });
 
         try {
-            await registerRestaurant(formData); // Use the imported API function
-            alert('Restaurant registered successfully!');
+            const response = await registerRestaurant(formData);
+            if (response?.data?.status === 'pending') {
+                alert('Restaurant registered successfully.');
+            } else {
+                alert('Restaurant registered successfully!');
+            }
             navigate('/login');
         } catch (error) {
             console.error('Error registering restaurant:', error);
