@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .box { stroke-width: 2; rx: 10; }
+      .title { font-size: 15px; font-weight: bold; text-anchor: middle; fill: #172033; }
+      .sub { font-size: 12px; text-anchor: middle; fill: #334155; }
+      .arrow { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="570" fill="#fff"/>
+  <text x="600" y="34" font-size="24" font-weight="bold" text-anchor="middle" fill="#172033">Yummi deployment on Kubernetes</text>
+
+  <rect x="30" y="65" width="190" height="80" class="box" fill="#fff3cd" stroke="#b8860b"/>
+  <text x="125" y="98" class="title">Browser</text>
+  <text x="125" y="121" class="sub">localhost:8080</text>
+
+  <rect x="285" y="65" width="210" height="80" class="box" fill="#d9f2e6" stroke="#2e8b57"/>
+  <text x="390" y="98" class="title">Service: frontend</text>
+  <text x="390" y="121" class="sub">ClusterIP :8080</text>
+  <rect x="565" y="65" width="220" height="80" class="box" fill="#bfe5d0" stroke="#2e8b57"/>
+  <text x="675" y="98" class="title">Frontend pod</text>
+  <text x="675" y="121" class="sub">Nginx :8080</text>
+
+  <rect x="285" y="235" width="210" height="80" class="box" fill="#d9f2e6" stroke="#2e8b57"/>
+  <text x="390" y="268" class="title">Service: backend</text>
+  <text x="390" y="291" class="sub">ClusterIP :5000</text>
+  <rect x="565" y="235" width="220" height="80" class="box" fill="#bfe5d0" stroke="#2e8b57"/>
+  <text x="675" y="268" class="title">Backend pod</text>
+  <text x="675" y="291" class="sub">Express :5000</text>
+
+  <rect x="850" y="210" width="180" height="85" class="box" fill="#d9f2e6" stroke="#2e8b57"/>
+  <text x="940" y="244" class="title">Service: mongodb</text>
+  <text x="940" y="268" class="sub">ClusterIP :27017</text>
+  <rect x="1045" y="210" width="130" height="85" class="box" fill="#e6d9f2" stroke="#6a4c93"/>
+  <text x="1110" y="244" class="title">MongoDB</text>
+  <text x="1110" y="268" class="sub">PVC : 1Gi</text>
+
+  <rect x="850" y="365" width="180" height="85" class="box" fill="#d9f2e6" stroke="#2e8b57"/>
+  <text x="940" y="399" class="title">Service: redis</text>
+  <text x="940" y="423" class="sub">ClusterIP :6379</text>
+  <rect x="1045" y="365" width="130" height="85" class="box" fill="#bfe5d0" stroke="#2e8b57"/>
+  <text x="1110" y="399" class="title">Redis</text>
+  <text x="1110" y="423" class="sub">Password auth</text>
+
+  <rect x="565" y="405" width="220" height="75" class="box" fill="#ffe6cc" stroke="#d2691e"/>
+  <text x="675" y="437" class="title">ConfigMap + Secret</text>
+  <text x="675" y="460" class="sub">App config and credentials</text>
+
+  <path d="M220 105 L285 105" class="arrow"/>
+  <path d="M495 105 L565 105" class="arrow"/>
+  <path d="M675 145 L675 200 L390 200 L390 235" class="arrow"/>
+  <path d="M495 275 L565 275" class="arrow"/>
+  <path d="M785 275 L850 252" class="arrow"/>
+  <path d="M1030 252 L1045 252" class="arrow"/>
+  <path d="M675 315 L675 405" class="arrow"/>
+  <path d="M785 442 L850 407" class="arrow"/>
+  <path d="M1030 407 L1045 407" class="arrow"/>
+  <text x="250" y="91" class="sub">port-forward</text>
+  <text x="804" y="237" class="sub">MONGO_URI</text>
+  <text x="805" y="394" class="sub">REDIS_URL</text>
+</svg>
